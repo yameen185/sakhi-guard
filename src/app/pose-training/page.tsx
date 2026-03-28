@@ -95,8 +95,11 @@ export default function PoseTrainingPage() {
   const [showSquatTutorial, setShowSquatTutorial] = useState(TARGET_POSES[0]?.id === "squat");
   const [comparison, setComparison] = useState<PoseComparisonResult | null>(null);
   const [correctHoldTime, setCorrectHoldTime] = useState(0);
+  const [setCount, setSetCount] = useState(0);
+  const [isResting, setIsResting] = useState(false);
+  const [holdStartTime, setHoldStartTime] = useState<number | null>(null);
   const [sessionComplete, setSessionComplete] = useState(false);
-  const correctTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const restTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Movement tracking state (for jab and future movement exercises)
   const [movementState, setMovementState] = useState<MovementState | null>(null);
@@ -133,19 +136,34 @@ export default function PoseTrainingPage() {
     smoother.reset();
     movementTracker.reset();
     setCorrectHoldTime(0);
+    setSetCount(0);
+    setIsResting(false);
+    setHoldStartTime(null);
     setComparison(null);
     setMovementState(null);
     ghostStartRef.current = performance.now();
     coachStateRef.current = "idle";
     lastSpokenRef.current = 0;
+    if (restTimeoutRef.current) {
+      clearTimeout(restTimeoutRef.current);
+      restTimeoutRef.current = null;
+    }
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
   }, [selectedPose, smoother, movementTracker]);
 
+  useEffect(() => {
+    return () => {
+      if (restTimeoutRef.current) {
+        clearTimeout(restTimeoutRef.current);
+      }
+    };
+  }, []);
+
   // ── Frame-by-frame comparison (hold mode) ──
   useEffect(() => {
-    if (!landmarks || !isRunning || isMovement) return;
+    if (!landmarks || !isRunning || isMovement || isResting) return;
 
     const result = comparePose(landmarks, selectedPose, smoother);
     setComparison(result);
@@ -164,11 +182,11 @@ export default function PoseTrainingPage() {
           result.incorrectJoints, result.jointScoreMap, angleOverlays);
       }
     }
-  }, [landmarks, selectedPose, isRunning, isMovement, canvasRef, smoother]);
+  }, [landmarks, selectedPose, isRunning, isMovement, isResting, canvasRef, smoother]);
 
   // ── Frame-by-frame comparison (movement mode — jab) ──
   useEffect(() => {
-    if (!landmarks || !isRunning || !isMovement || !selectedPose.phases) return;
+    if (!landmarks || !isRunning || !isMovement || isResting || !selectedPose.phases) return;
 
     const state = movementTracker.update(landmarks, selectedPose.phases, smoother);
     setMovementState(state);
@@ -219,37 +237,104 @@ export default function PoseTrainingPage() {
           state.comparison.incorrectJoints, state.comparison.jointScoreMap, angleOverlays);
       }
     }
-  }, [landmarks, selectedPose, isRunning, isMovement, canvasRef, smoother, movementTracker, language]);
+  }, [landmarks, selectedPose, isRunning, isMovement, isResting, canvasRef, smoother, movementTracker, language]);
 
-  // ── Hold timer (hold mode only) ──
+  // ── Rest phase: pause scoring, overlays, and coaching ──
   useEffect(() => {
-    if (isMovement) return;
-    if (comparison?.isCorrect && isRunning) {
-      if (!correctTimerRef.current) {
-        correctTimerRef.current = setInterval(() => {
-          setCorrectHoldTime((prev) => prev + 1);
-        }, 1000);
-      }
-    } else {
-      if (correctTimerRef.current) {
-        clearInterval(correctTimerRef.current);
-        correctTimerRef.current = null;
+    if (!isResting) return;
+
+    setComparison(null);
+    setMovementState(null);
+    setCorrectHoldTime(0);
+    setHoldStartTime(null);
+    coachStateRef.current = "idle";
+
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
     }
-    return () => {
-      if (correctTimerRef.current) clearInterval(correctTimerRef.current);
+
+    if (restTimeoutRef.current) {
+      clearTimeout(restTimeoutRef.current);
+    }
+    restTimeoutRef.current = setTimeout(() => {
+      setIsResting(false);
+      setCorrectHoldTime(0);
+      setHoldStartTime(null);
+      coachStateRef.current = "idle";
+      restTimeoutRef.current = null;
+    }, 5000);
+  }, [isResting, canvasRef]);
+
+  // ── Hold tracking for automatic sets (hold poses only) ──
+  useEffect(() => {
+    if (isMovement || !isRunning || isResting) {
+      setHoldStartTime(null);
+      setCorrectHoldTime(0);
+      return;
+    }
+
+    if (comparison?.isCorrect) {
+      setHoldStartTime((prev) => prev ?? performance.now());
+      return;
+    }
+
+    setHoldStartTime(null);
+    setCorrectHoldTime(0);
+  }, [comparison?.isCorrect, isRunning, isMovement, isResting]);
+
+  useEffect(() => {
+    if (holdStartTime === null || !isRunning || isMovement || isResting) return;
+
+    const updateHold = () => {
+      const elapsedMs = performance.now() - holdStartTime;
+      setCorrectHoldTime(elapsedMs / 1000);
+
+      if (elapsedMs >= 2000) {
+        setHoldStartTime(null);
+        setSetCount((prev) => prev + 1);
+        setIsResting(true);
+      }
     };
-  }, [comparison?.isCorrect, isRunning, isMovement]);
+
+    updateHold();
+    const interval = setInterval(updateHold, 100);
+    return () => clearInterval(interval);
+  }, [holdStartTime, isRunning, isMovement, isResting]);
+
+  const handleStopTraining = () => {
+    if (restTimeoutRef.current) {
+      clearTimeout(restTimeoutRef.current);
+      restTimeoutRef.current = null;
+    }
+    setIsResting(false);
+    setHoldStartTime(null);
+    setCorrectHoldTime(0);
+    setComparison(null);
+    setMovementState(null);
+    coachStateRef.current = "idle";
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    stopDetection();
+  };
 
   const handleCompleteSession = () => {
     setSessionComplete(true);
     completeSession();
-    stopDetection();
+    handleStopTraining();
   };
 
   // ── Coach voice system (hold poses) ──
   useEffect(() => {
-    if (isMovement || !comparison || !isRunning) return;
+    if (isMovement || isResting || !comparison || !isRunning) return;
 
     function coachSpeak(text: string) {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -310,7 +395,7 @@ export default function PoseTrainingPage() {
       case "close":   coachSpeak(bodyCueKey ? cue(bodyCueKey) : cue("almost")); break;
       // "idle" → silence
     }
-  }, [comparison, correctHoldTime, isRunning, isMovement, selectedPose.id, language]);
+  }, [comparison, correctHoldTime, isRunning, isMovement, isResting, selectedPose.id, language]);
 
   // Group exercises by category
   const groupedPoses = EXERCISE_CATEGORIES.map((cat) => ({
@@ -324,8 +409,8 @@ export default function PoseTrainingPage() {
     ? getCurrentPhaseLabel(MOVEMENT_ANIMATIONS[selectedPose.id], performance.now() - ghostStartRef.current)
     : null;
 
-  // Hold progress (0–100%) over 5 seconds
-  const holdPct = Math.min((correctHoldTime / 5) * 100, 100);
+  // Hold progress (0–100%) over 2 seconds for set completion
+  const holdPct = Math.min((correctHoldTime / 2) * 100, 100);
 
   const handlePoseSelect = (pose: TargetPose) => {
     setSelectedPose(pose);
@@ -334,7 +419,7 @@ export default function PoseTrainingPage() {
     if (pose.id === "squat") {
       setShowSquatTutorial(true);
       if (isRunning) {
-        stopDetection();
+        handleStopTraining();
       }
       return;
     }
@@ -420,11 +505,20 @@ export default function PoseTrainingPage() {
             )}
 
             {/* "Align with guide" label */}
-            {isRunning && (
+            {isRunning && !isResting && (
               <div className="absolute top-3 left-1/2 -translate-x-1/2 pointer-events-none">
                 <span className="px-3 py-1 rounded-full bg-black/50 backdrop-blur text-white/60 text-xs font-medium tracking-wide">
                   Align with guide
                 </span>
+              </div>
+            )}
+
+            {isRunning && isResting && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+                <div className="rounded-2xl border border-white/10 bg-white/10 px-6 py-4 text-center text-white animate-fade-in">
+                  <p className="text-lg font-bold">Rest...</p>
+                  <p className="mt-1 text-sm text-gray-300">Get ready for the next set</p>
+                </div>
               </div>
             )}
 
@@ -509,14 +603,20 @@ export default function PoseTrainingPage() {
             )}
           </div>
 
+          {!isMovement && (
+            <div className="mt-3 px-4 py-3 bg-white/5 border border-white/10 rounded-xl animate-fade-in text-sm text-gray-200">
+              <span className="font-semibold text-white">Set: {setCount}</span>
+            </div>
+          )}
+
           {/* Hold progress bar */}
-          {!isMovement && isRunning && comparison?.isCorrect && (
+          {!isMovement && isRunning && !isResting && comparison?.isCorrect && (
             <div className="mt-3 animate-fade-in">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" /> {t.training.hold_pose}
                 </span>
-                <span className="text-xs text-gray-500">{correctHoldTime}s</span>
+                <span className="text-xs text-gray-500">{correctHoldTime.toFixed(1)}s</span>
               </div>
               <div className="h-2 rounded-full bg-white/5 border border-white/10 overflow-hidden">
                 <div
@@ -583,7 +683,7 @@ export default function PoseTrainingPage() {
             ) : (
               <>
                 <button
-                  onClick={stopDetection}
+                  onClick={handleStopTraining}
                   className="flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 hover:text-white active:scale-95 transition-all min-h-[48px]"
                 >
                   <CameraOff className="w-4 h-4" />
