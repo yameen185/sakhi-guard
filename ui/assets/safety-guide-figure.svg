@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" fill="none">
+  <defs>
+    <linearGradient id="veilMain" x1="56" y1="120" x2="274" y2="542" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f6e82"/>
+      <stop offset="0.55" stop-color="#17465d"/>
+      <stop offset="1" stop-color="#15323b"/>
+    </linearGradient>
+    <linearGradient id="veilSoft" x1="88" y1="210" x2="190" y2="566" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5c8d7f"/>
+      <stop offset="1" stop-color="#2d544c"/>
+    </linearGradient>
+    <linearGradient id="dressFront" x1="156" y1="290" x2="260" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#56826a"/>
+      <stop offset="0.5" stop-color="#34594d"/>
+      <stop offset="1" stop-color="#1d3237"/>
+    </linearGradient>
+    <linearGradient id="dressBack" x1="102" y1="332" x2="178" y2="712" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6c9a80"/>
+      <stop offset="1" stop-color="#294a46"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="173" y1="108" x2="252" y2="314" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bf8464"/>
+      <stop offset="1" stop-color="#84523f"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="86" y1="618" x2="264" y2="688" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d7b276"/>
+      <stop offset="1" stop-color="#8f6131"/>
+    </linearGradient>
+    <filter id="shadowBlur" x="56" y="690" width="248" height="46" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="184" cy="714" rx="108" ry="14" fill="#0d1619" fill-opacity="0.34" filter="url(#shadowBlur)"/>
+
+  <path
+    d="M186 118C154 154 118 214 94 292C73 361 66 438 75 490C83 537 96 578 108 632C123 618 137 598 147 573C140 516 139 468 145 418C153 349 172 277 206 198C205 163 201 136 186 118Z"
+    fill="url(#veilSoft)"
+  />
+  <path
+    d="M208 104C161 117 120 164 86 243C54 318 43 404 54 495C64 582 96 630 122 684C139 646 154 606 165 559C150 467 151 392 164 327C176 265 201 205 236 147C226 128 219 113 208 104Z"
+    fill="url(#veilMain)"
+  />
+  <path
+    d="M236 126C255 158 273 205 286 263C296 310 301 353 298 388C272 372 251 352 236 327C237 286 233 224 220 165L236 126Z"
+    fill="#143b48"
+  />
+
+  <path
+    d="M166 314C130 384 112 475 114 582C115 632 120 667 128 702L250 702C257 664 262 625 261 573C259 487 246 401 214 326L166 314Z"
+    fill="url(#dressBack)"
+  />
+  <path
+    d="M212 316C229 388 239 456 240 520C241 595 231 655 214 704L288 700C290 646 288 589 282 532C275 460 259 388 234 322L212 316Z"
+    fill="url(#dressFront)"
+  />
+  <path
+    d="M141 648C168 652 188 652 211 648C208 676 209 693 214 704L128 704C134 687 140 668 141 648Z"
+    fill="#18343c"
+  />
+  <path
+    d="M214 648C238 649 257 647 278 640C282 662 286 683 288 700H214C217 685 216 668 214 648Z"
+    fill="#14272e"
+  />
+
+  <path
+    d="M175 196C163 218 159 246 160 278C161 300 164 321 169 336L231 344C238 325 242 301 242 276C242 246 236 219 222 196H175Z"
+    fill="#2f715c"
+  />
+  <path
+    d="M176 180C183 167 191 157 207 155C221 154 232 162 239 176C242 183 243 190 242 196H175C174 191 174 186 176 180Z"
+    fill="#4f886a"
+  />
+
+  <path
+    d="M210 68C230 68 244 84 248 107C252 131 241 156 219 164C200 171 180 156 176 131C171 104 184 77 210 68Z"
+    fill="url(#skin)"
+  />
+  <path
+    d="M221 72C236 83 247 104 247 126C246 144 239 159 225 168C240 162 252 142 254 121C256 100 246 79 230 68L221 72Z"
+    fill="#2d1d1c"
+  />
+  <path
+    d="M198 76C188 86 183 102 184 119C185 136 193 151 203 159C191 152 182 139 179 123C175 105 181 86 193 74L198 76Z"
+    fill="#2d1d1c"
+  />
+
+  <path
+    d="M198 157C197 174 201 196 209 223C217 250 224 282 226 318C229 379 218 443 205 505C196 462 188 425 184 391C179 343 181 293 184 255C187 214 191 183 198 157Z"
+    fill="#25191a"
+  />
+  <path
+    d="M201 313C196 319 194 327 196 336C198 344 203 350 209 352C215 354 220 350 221 343C223 334 216 321 201 313Z"
+    fill="#25191a"
+  />
+
+  <path
+    d="M178 220C170 252 166 286 166 320C164 386 174 455 183 513C165 472 149 437 141 409C132 376 130 343 136 307C141 276 151 246 166 220H178Z"
+    fill="url(#skin)"
+  />
+  <path
+    d="M230 232C239 245 247 261 251 285C256 313 255 345 249 377C240 371 233 364 228 356C231 320 230 274 222 242L230 232Z"
+    fill="url(#skin)"
+  />
+
+  <path
+    d="M235 264C252 269 266 278 279 292C289 304 294 317 294 331C288 333 280 336 272 339C270 322 266 308 258 296C250 282 241 273 235 264Z"
+    fill="#5d412f"
+  />
+  <path
+    d="M259 295C282 321 291 349 288 380C279 388 269 395 257 401C261 372 262 336 259 295Z"
+    fill="#4a3024"
+  />
+
+  <path
+    d="M90 606C112 619 132 626 151 627C160 628 171 627 185 622"
+    stroke="#d9bf90"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-opacity="0.85"
+  />
+  <path
+    d="M120 616C126 628 130 646 131 664"
+    stroke="#d2b279"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-opacity="0.65"
+  />
+  <path
+    d="M236 618C254 620 269 619 286 612"
+    stroke="#c59e67"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-opacity="0.85"
+  />
+
+  <path
+    d="M92 620C121 630 150 634 183 631C183 643 181 655 176 670C147 673 123 670 95 660C91 648 90 635 92 620Z"
+    fill="url(#goldTrim)"
+    fill-opacity="0.88"
+  />
+  <path
+    d="M222 628C246 631 264 630 284 624C288 642 290 659 290 677C264 682 244 682 217 676C221 660 223 644 222 628Z"
+    fill="url(#goldTrim)"
+    fill-opacity="0.82"
+  />
+
+  <path
+    d="M164 214C150 243 140 275 135 315C130 353 131 391 140 432"
+    stroke="#7db6c9"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-opacity="0.65"
+  />
+  <path
+    d="M228 139C209 169 196 206 190 250C184 290 184 324 188 356"
+    stroke="#95c5d4"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-opacity="0.58"
+  />
+  <path
+    d="M239 174C253 189 264 209 271 235"
+    stroke="#b98d4d"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-opacity="0.7"
+  />
+</svg>

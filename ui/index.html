@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeHer Wellness</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-dusk">
+    <div class="page-shell">
+      <main class="app-frame">
+        <section class="auth-card" id="auth-view">
+          <div class="brand-block">
+            <p class="eyebrow">Women Safety And Wellbeing</p>
+            <h1>SafeHer Wellness</h1>
+            <p class="intro-copy">
+              A calm place to build strength, improve mobility, learn
+              self-protection, and stay mindful of your macros.
+            </p>
+          </div>
+
+          <div class="auth-panel">
+            <div class="auth-tabs" role="tablist" aria-label="Authentication">
+              <button
+                class="tab-button is-active"
+                id="sign-in-tab"
+                type="button"
+                data-target="sign-in-form"
+                role="tab"
+                aria-controls="sign-in-form"
+                aria-selected="true"
+              >
+                Sign In
+              </button>
+              <button
+                class="tab-button"
+                id="sign-up-tab"
+                type="button"
+                data-target="sign-up-form"
+                role="tab"
+                aria-controls="sign-up-form"
+                aria-selected="false"
+              >
+                Sign Up
+              </button>
+            </div>
+
+            <form class="auth-form is-visible" id="sign-in-form">
+              <h2>Welcome back</h2>
+              <label>
+                <span>Username</span>
+                <input
+                  type="text"
+                  name="username"
+                  placeholder="Enter your username"
+                  required
+                />
+              </label>
+              <label>
+                <span>Password</span>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  required
+                />
+              </label>
+              <button class="primary-button" type="submit">Sign In</button>
+            </form>
+
+            <form class="auth-form" id="sign-up-form">
+              <h2>Create your space</h2>
+              <div class="field-grid">
+                <label>
+                  <span>Name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your full name"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Username</span>
+                  <input
+                    type="text"
+                    name="username"
+                    placeholder="Choose a username"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Password</span>
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Age</span>
+                  <input
+                    type="number"
+                    name="age"
+                    placeholder="Age"
+                    min="1"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Weight (kg)</span>
+                  <input
+                    type="number"
+                    name="weight"
+                    placeholder="Weight"
+                    min="1"
+                    step="0.1"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Height (cm)</span>
+                  <input
+                    type="number"
+                    name="height"
+                    placeholder="Height"
+                    min="1"
+                    step="0.1"
+                    required
+                  />
+                </label>
+              </div>
+              <button class="primary-button" type="submit">Sign Up</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="dashboard hidden" id="dashboard-view">
+          <header class="dashboard-header">
+            <div>
+              <p class="eyebrow">Daily Safety And Wellbeing</p>
+            </div>
+
+            <div class="menu-area">
+              <button
+                class="menu-button"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+              >
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+
+              <div class="menu-dropdown hidden" id="menu-dropdown">
+                <button class="menu-item" id="profile-button" type="button">
+                  Profile
+                </button>
+                <button class="menu-item" id="mode-button" type="button">
+                  Mode
+                </button>
+                <button class="menu-item" id="logout-button" type="button">
+                  Logout
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="dashboard-home" id="dashboard-home">
+            <section class="hero-card">
+              <div>
+                <p class="eyebrow">Today's Focus</p>
+                <h3>Move with confidence, train with purpose.</h3>
+              </div>
+              <p>
+                Choose one of the four areas below to open a dedicated page for
+                exercises, stretches, self-protection moves, or a macro intake
+                estimate.
+              </p>
+            </section>
+
+            <section class="focus-stage" aria-label="Main sections">
+              <div class="stage-ring stage-ring-outer"></div>
+              <div class="stage-ring stage-ring-inner"></div>
+
+              <button
+                class="feature-button orbit orbit-strength is-active"
+                data-feature="strength"
+                type="button"
+              >
+                Strength
+              </button>
+              <button
+                class="feature-button orbit orbit-mobility"
+                data-feature="mobility"
+                type="button"
+              >
+                Mobility
+              </button>
+              <button
+                class="feature-button orbit orbit-protection"
+                data-feature="selfProtection"
+                type="button"
+              >
+                Self-Protection
+              </button>
+              <button
+                class="feature-button orbit orbit-macro"
+                data-feature="macro"
+                type="button"
+              >
+                Macro
+              </button>
+
+              <div class="figure-frame">
+                <div class="figure-glow"></div>
+                <img
+                  class="center-figure"
+                  src="./assets/safety-guide-figure.png"
+                  alt="Illustrated woman standing in a sari"
+                  width="360"
+                  height="360"
+                  decoding="async"
+                />
+              </div>
+            </section>
+
+            <section class="detail-card" id="feature-detail">
+              <p class="eyebrow" id="detail-eyebrow">Strength</p>
+              <h3 id="detail-title">Build steady full-body confidence</h3>
+              <p id="detail-description">
+                Short, repeatable routines that help you feel stronger in daily
+                life and more grounded in your body.
+              </p>
+              <ul id="detail-list"></ul>
+            </section>
+          </div>
+
+          <section class="feature-page hidden" id="feature-page">
+            <div class="feature-page-header">
+              <button class="back-button" id="back-home-button" type="button">
+                Back To Main
+              </button>
+
+              <div class="feature-page-copy">
+                <p class="eyebrow" id="feature-page-eyebrow">Strength</p>
+                <h3 id="feature-page-title">Choose your exercise</h3>
+                <p id="feature-page-description">
+                  Pick one option to see a guided plan for today.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-switcher" id="feature-switcher"></div>
+
+            <div class="movement-workspace" id="movement-workspace">
+              <aside class="selector-card">
+                <p class="eyebrow" id="selector-eyebrow">Exercises</p>
+                <div class="selector-list" id="selector-list"></div>
+              </aside>
+
+              <section class="camera-card">
+                <div class="camera-stage" id="camera-stage">
+                  <video
+                    class="camera-preview hidden"
+                    id="camera-preview"
+                    autoplay
+                    muted
+                    playsinline
+                  ></video>
+                  <div class="camera-placeholder" id="camera-placeholder">
+                    <p class="eyebrow">Practice Camera</p>
+                    <h3>Open your camera to follow your movement live.</h3>
+                    <p id="camera-status">
+                      Camera access will let you see yourself while practicing.
+                    </p>
+                  </div>
+                  <div class="camera-recording-badge hidden" id="camera-recording-badge">
+                    Recording
+                  </div>
+                  <button
+                    class="camera-fullscreen-button"
+                    id="camera-fullscreen-button"
+                    type="button"
+                  >
+                    Full Screen
+                  </button>
+                </div>
+
+                <div class="camera-controls">
+                  <button class="back-button" id="camera-toggle-button" type="button">
+                    Start Camera
+                  </button>
+                  <button
+                    class="page-switch-button"
+                    id="camera-record-button"
+                    type="button"
+                    disabled
+                  >
+                    Start Recording
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <section class="macro-workspace hidden" id="macro-workspace">
+              <form class="macro-form" id="macro-form">
+                <div class="macro-form-grid">
+                  <label>
+                    <span>Weight (kg)</span>
+                    <input
+                      id="macro-weight"
+                      name="weight"
+                      type="number"
+                      min="1"
+                      step="0.1"
+                      placeholder="Enter your weight"
+                      required
+                    />
+                  </label>
+                </div>
+
+                <div class="macro-food-grid" id="macro-food-grid"></div>
+
+                <button class="primary-button macro-submit" type="submit">
+                  Calculate Intake
+                </button>
+              </form>
+
+              <div class="macro-results">
+                <div class="macro-results-grid">
+                  <article class="macro-metric">
+                    <span>Protein</span>
+                    <strong id="macro-protein-total">0 g</strong>
+                    <p id="macro-protein-target">Target 0 g</p>
+                    <div class="macro-meter">
+                      <span class="macro-meter-fill" id="macro-protein-fill"></span>
+                    </div>
+                  </article>
+
+                  <article class="macro-metric">
+                    <span>Calcium</span>
+                    <strong id="macro-calcium-total">0 mg</strong>
+                    <p id="macro-calcium-target">Target 0 mg</p>
+                    <div class="macro-meter">
+                      <span class="macro-meter-fill" id="macro-calcium-fill"></span>
+                    </div>
+                  </article>
+
+                  <article class="macro-metric">
+                    <span>Iron</span>
+                    <strong id="macro-iron-total">0 mg</strong>
+                    <p id="macro-iron-target">Target 0 mg</p>
+                    <div class="macro-meter">
+                      <span class="macro-meter-fill" id="macro-iron-fill"></span>
+                    </div>
+                  </article>
+                </div>
+
+                <section class="macro-summary">
+                  <h3>Daily Estimate</h3>
+                  <p id="macro-summary-text">
+                    Add your weight and servings to see your daily intake
+                    estimate.
+                  </p>
+                  <ul id="macro-breakdown"></ul>
+                  <p class="macro-disclaimer">
+                    This is a simple estimate using common food serving values.
+                  </p>
+                </section>
+              </div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="profile-modal hidden" id="profile-modal" aria-hidden="true">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div>
+            <p class="eyebrow">Your Profile</p>
+            <h3 id="profile-name">Profile</h3>
+          </div>
+          <button class="close-button" id="close-profile" type="button" aria-label="Close profile">
+            x
+          </button>
+        </div>
+
+        <div class="profile-details">
+          <div>
+            <span>Name</span>
+            <strong id="profile-name-value"></strong>
+          </div>
+          <div>
+            <span>Username</span>
+            <strong id="profile-username-value"></strong>
+          </div>
+          <div>
+            <span>Age</span>
+            <strong id="profile-age-value"></strong>
+          </div>
+          <div>
+            <span>Weight</span>
+            <strong id="profile-weight-value"></strong>
+          </div>
+          <div>
+            <span>Height</span>
+            <strong id="profile-height-value"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-toast" id="status-toast" aria-live="polite"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
